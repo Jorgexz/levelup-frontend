@@ -2,18 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
 
 :root {
-  /* Paleta Dark Navy & Cyan */
-  --bg-main: #020617;     /* Fondo casi negro */
-  --bg-card: #0f172a;     /* Azul muy oscuro para tarjetas */
-  --text-main: #f8fafc;   /* Blanco */
-  --text-muted: #cbd5e1;  /* Gris claro para lectura */
+  /* Paleta de Tonos Oscuros y Cyan */
+  --bg-main: #020617;     
+  --bg-card: #0f172a;     /* Azul oscuro para las tarjetas */
+  --text-main: #f8fafc;   
+  --text-muted: #cbd5e1;  
   
-  --cyan-primary: #06b6d4; /* Cian elegante */
-  --cyan-glow: #22d3ee;    /* Cian brillante para hover */
-  --border-color: #1e293b; /* Bordes sutiles */
+  --cyan-primary: #06b6d4; 
+  --cyan-glow: #22d3ee;    
+  --border-color: #1e293b; 
 }
 
-/* --- Bases --- */
+/* Bases  */
 body {
   margin: 0;
   font-family: 'Open Sans', sans-serif;

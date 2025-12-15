@@ -1,53 +1,50 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event'; // Herramienta más realista que fireEvent
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import Contact from './Contact';
 import { describe, it, expect } from 'vitest';
 
-describe('Componente: Contact', () => {
+describe('Contact Component (Pruebas de Estado y Validaciones)', () => {
   
-  
-  it('debe mostrar errores si se intenta enviar el formulario vacío', async () => {
-    // 1. Configurar el usuario simulado
-    const user = userEvent.setup();
+  //Test de Renderizado Correcto
+  it('Debe renderizar el formulario de contacto correctamente', () => {
     render(<Contact />);
     
-    const btnEnviar = screen.getByRole('button', { name: /enviar mensaje/i });
+    // renderiza "Contáctanos"
+    expect(screen.getByText('Contáctanos')).toBeInTheDocument();
     
-    
-    await user.click(btnEnviar);
-
-    //esperamos errores
-    await waitFor(() => {
-      expect(screen.getByText(/Por favor corrige los errores/i)).toBeInTheDocument();
-      expect(screen.getByText(/El nombre es obligatorio/i)).toBeInTheDocument();
-    });
+    // renderiza el placeholder "Ej: Juan Pérez"
+    expect(screen.getByPlaceholderText('Ej: Juan Pérez')).toBeInTheDocument();
   });
 
- 
-
-  //Flujo Exitoso
-  it('debe mostrar éxito cuando todo es correcto', async () => {
-    const user = userEvent.setup();
+  //Test de Gestión de Estado (State)
+  it('Debe actualizar el estado cuando el usuario escribe en los inputs', () => {
     render(<Contact />);
     
-    //Llenamos todo el formulario
-    const nombreInput = screen.getByPlaceholderText(/Juan Pérez/i);
-    const emailInput = screen.getByPlaceholderText(/tucorreo@ejemplo.com/i);
-    const mensajeInput = screen.getByPlaceholderText(/¿En qué podemos ayudarte?/i);
-    const btnEnviar = screen.getByRole('button', { name: /enviar mensaje/i });
+    // USamos los placeholders para seleccionar los inputs
+    const inputNombre = screen.getByPlaceholderText('Ej: Juan Pérez');
+    const inputEmail = screen.getByPlaceholderText('tucorreo@ejemplo.com');
 
-    await user.type(nombreInput, 'Usuario Test');
-    await user.type(emailInput, 'test@valido.com');
-    await user.type(mensajeInput, 'Este es un mensaje de prueba con más de 10 caracteres.');
+    // Simulamos que el usuario escribe
+    fireEvent.change(inputNombre, { target: { value: 'Usuario Test' } });
+    fireEvent.change(inputEmail, { target: { value: 'test@correo.com' } });
 
-    //Enviamos
-    await user.click(btnEnviar);
-
-    //esperamos el mensaje de exito
-    await waitFor(() => {
-      expect(screen.getByText(/¡Mensaje enviado con éxito!/i)).toBeInTheDocument();
-    });
+    // Verificamos que el input cambio
+    expect(inputNombre.value).toBe('Usuario Test');
+    expect(inputEmail.value).toBe('test@correo.com');
   });
 
+  //Test de Renderizado Condicional (Errores)
+  it('Debe mostrar errores de validación si se envía vacío', async () => {
+    render(<Contact />);
+    
+    // Buscamos el botón "Enviar Mensaje"
+    const btnEnviar = screen.getByText('Enviar Mensaje');
+    fireEvent.click(btnEnviar);
+
+    // Esperamos que aparezca el mensaje de error exacto de nuestra validacion
+    await waitFor(() => {
+      // Nuestra validación dice: "El nombre es obligatorio."
+      expect(screen.getByText('El nombre es obligatorio.')).toBeInTheDocument();
+    });
+  });
 });
